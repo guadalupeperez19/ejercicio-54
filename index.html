@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 54 - Validador de Contraseña</title>
+    <style>
+        body { font-family: sans-serif; padding: 24px; }
+        input { padding: 8px 12px; width: 260px; }
+        #estadoClave { font-weight: bold; margin-top: 10px; color: red; }
+    </style>
+</head>
+<body>
+    <h1>Validador de Contraseña</h1>
+    <label for="clave">Contraseña (mínimo 8 caracteres):</label><br><br>
+    <input type="password" id="clave" placeholder="Escribe tu contraseña">
+    <p id="estadoClave">Contraseña muy corta</p>
+
+    <script>
+        const inputClave = document.getElementById("clave");
+        const estadoClave = document.getElementById("estadoClave");
+
+        inputClave.addEventListener("input", () => {
+            const esValida = inputClave.value.length >= 8;
+            estadoClave.textContent = esValida ? "Contraseña válida" : "Contraseña muy corta";
+            estadoClave.style.color = esValida ? "green" : "red";
+        });
+    </script>
+</body>
+</html>
